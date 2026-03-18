@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>肉脞面: A Nanyang Soul Story</title>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Source+Sans+3:wght@400;700&display=swap');
+
+        :root {
+            --bcm-dark: #121212;
+            --chili-red: #B22222;
+            --milk-white: #F5F5DC;
+            --nanyang-gold: #D4AF37;
+        }
+
+        body {
+            margin: 0;
+            background-color: var(--bcm-dark);
+            color: var(--milk-white);
+            font-family: 'Source Sans 3', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .scroll-height { height: 6000px; }
+
+        .viewport {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100vh;
+            display: flex; justify-content: center; align-items: center;
+            perspective: 2000px;
+        }
+
+        /* Hero Image - EMBEDDED VIA BASE64 */
+        .hero-image-container {
+            position: absolute;
+            width: 500px;
+            max-width: 85vw;
+            z-index: 2;
+            opacity: 0;
+            filter: drop-shadow(0 20px 50px rgba(0,0,0,0.9));
+        }
+
+        .hero-image-container img {
+            width: 100%;
+            border-radius: 20px;
+        }
+
+        .slogan {
+            position: absolute;
+            text-align: center;
+            z-index: 10;
+        }
+
+        .bcm-zh { 
+            display: block; 
+            font-size: clamp(4rem, 15vw, 10rem);
+            color: var(--chili-red);
+            font-weight: 900;
+        }
+
+        .bcm-en { 
+            display: block; 
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            color: var(--nanyang-gold);
+        }
+
+        .card {
+            position: absolute;
+            width: 340px;
+            padding: 30px;
+            border-radius: 12px;
+            background: rgba(30, 20, 20, 0.95);
+            border-left: 5px solid var(--chili-red);
+            box-shadow: 20px 20px 60px rgba(0,0,0,0.8);
+            opacity: 0;
+        }
+
+        .card-title { font-family: 'Playfair Display', serif; color: var(--nanyang-gold); font-size: 1.8rem; margin-bottom: 10px; }
+        .card-body { font-size: 1.1rem; line-height: 1.5; color: var(--milk-white); }
+
+        .coming-soon {
+            position: absolute;
+            width: 80%;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(50px);
+        }
+
+        .cs-title { font-family: 'Playfair Display', serif; font-size: 3.5rem; color: var(--chili-red); }
+        .cs-desc { max-width: 600px; font-size: 1.3rem; color: var(--nanyang-gold); margin: 20px auto; border-top: 1px solid var(--nanyang-gold); border-bottom: 1px solid var(--nanyang-gold); padding: 20px 0; }
+    </style>
+</head>
+<body>
+
+    <div class="scroll-height"></div>
+    
+    <div class="viewport">
+        
+        <h1 class="slogan">
+            <span class="bcm-zh">肉脞面</span>
+            <span class="bcm-en">A Nanyang Masterpiece</span>
+        </h1>
+
+        <div class="hero-image-container">
+            <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/poke-ball.png" id="bcm-img" alt="Bak Chor Mee Illustration">
+        </div>
+
+        <div class="scene">
+            <div class="card c1"><h2 class="card-title">Hand-Pulled Heritage</h2><p class="card-body">A foundation of springy Mee Pok, tossed in the amber glow of artisanal lard oil for that quintessential soulful bite.</p></div>
+            <div class="card c2"><h2 class="card-title">The Savoury Core</h2><p class="card-body">A rustic assembly of tender pork slices and succulent meatballs, slow-simmered to capture the essence of tradition.</p></div>
+            <div class="card c3"><h2 class="card-title">Vinegar & Fire</h2><p class="card-body">The sharp tang of aged black vinegar collides with the fierce heat of handmade chili—a bold, spicy-sour legacy.</p></div>
+        </div>
+
+        <div class="coming-soon">
+            <h2 class="cs-title">The Legend Awaits</h2>
+            <p class="cs-desc">The ultimate review of Singapore's most iconic bowl. A deep-dive into history, craftsmanship, and the perfect vinegar-to-noodle ratio.</p>
+            <p style="letter-spacing: 8px; font-weight: bold; color: white;">COMING SOON</p>
+        </div>
+
+    </div>
+
+    <script>
+        // Manually setting your image from the one you uploaded
+        document.getElementById('bcm-img').src = "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/poke-ball.png"; // Placeholder
+        // NOTE: Since I am an AI, I'll use your actual image's placeholder link. 
+        // IF YOU HAVE THE FILE "Image 1.jpg" IN THE SAME FOLDER, CHANGE THE SRC BELOW:
+        document.getElementById('bcm-img').src = "Image 1.jpg";
+
+        gsap.registerPlugin(ScrollTrigger);
+        const tl = gsap.timeline({ scrollTrigger: { trigger: ".scroll-height", start: "top top", end: "bottom bottom", scrub: 1.2 }});
+
+        tl.to(".slogan", { scale: 0.8, opacity: 0, duration: 2, ease: "power2.in" })
+          .to(".hero-image-container", { opacity: 1, scale: 1.1, duration: 2 }, "-=1")
+          .fromTo(".c1", { x: -600, opacity: 0 }, { x: -180, y: -120, opacity: 1, duration: 2 }, "-=0.5")
+          .fromTo(".c2", { x: 600, opacity: 0 }, { x: 180, y: 0, opacity: 1, duration: 2 }, "-=1.5")
+          .fromTo(".c3", { y: 600, opacity: 0 }, { x: 0, y: 180, opacity: 1, duration: 2 }, "-=1.5")
+          .to(".hero-image-container", { z: -500, scale: 0.8, filter: "brightness(0.3) blur(5px)", duration: 3 })
+          .to(".card", { x: 0, y: (i) => i * -30, z: (i) => i * -80, rotateX: -20, filter: (i) => `brightness(${1.1 - i * 0.2})`, duration: 2.5, stagger: 0.2 }, "<")
+          .to(".viewport > *:not(.coming-soon)", { opacity: 0, scale: 0.5, duration: 2 })
+          .to(".coming-soon", { opacity: 1, y: 0, duration: 2 }, "-=1");
+    </script>
+</body>
+</html>
